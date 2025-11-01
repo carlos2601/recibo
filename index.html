@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturación ASEPRIGA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --background-color: #ecf0f1;
+            --form-bg: #ffffff;
+            --text-color: #2c3e50;
+            --font-family: 'Roboto', sans-serif;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        body {
+            background: var(--background-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .customization-panel {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .customization-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .customization-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .customization-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+        
+        .customization-group input[type="color"] {
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .customization-group select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+        }
+        
+        .reset-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            background: var(--secondary-color);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-section {
+            padding: 30px;
+            background: var(--form-bg);
+        }
+        
+        .preview-section {
+            padding: 30px;
+            background: white;
+            border-left: 1px solid #e9ecef;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: white;
+            font-family: var(--font-family);
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .period-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 120px;
+            font-family: var(--font-family);
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* ESTILO DE RECIBO CON FUENTE ORIGINAL */
+        .invoice-preview {
+            background: white;
+            padding: 15px;
+            margin-top: 10px;
+            width: 100%;
+            max-width: 300px;
+            font-size: 0.8rem;
+            line-height: 1.3;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: 'Roboto', sans-serif;
+            border: 1px solid #ddd;
+        }
+        
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #7f8c8d;
+        }
+        
+        .invoice-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 3px;
+            color: var(--secondary-color);
+        }
+        
+        .invoice-subtitle {
+            font-size: 0.75rem;
+            color: #7f8c8d;
+        }
+        
+        .invoice-content {
+            margin: 10px 0;
+        }
+        
+        .invoice-content p {
+            margin-bottom: 6px;
+        }
+        
+        .invoice-total {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 2px solid #7f8c8d;
+            font-size: 0.85rem;
+        }
+        
+        .invoice-footer {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.7rem;
+            color: #7f8c8d;
+        }
+        
+        .invoice-signature {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        
+        .mobile-buttons {
+            display: none;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .mobile-btn {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        @media (max-width: 768px) {
+            .buttons {
+                display: none;
+            }
+            
+            .mobile-buttons {
+                display: flex;
+            }
+            
+            .form-section, .preview-section {
+                padding: 20px;
+            }
+        }
+        
+        .status-message {
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+            font-size: 0.8rem;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info-text {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .toggle-customization {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .receipt-label {
+            font-weight: bold;
+        }
+        
+        .separator {
+            border-top: 1px dashed #bdc3c7;
+            margin: 8px 0;
+        }
+        
+        /* Estilos específicos para imagen */
+        .img-receipt {
+            width: 180px !important;
+            padding: 10px !important;
+            font-family: 'Roboto', sans-serif !important;
+            font-size: 9px !important;
+            line-height: 1.2 !important;
+            border: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="toggle-customization" onclick="toggleCustomization()">🎨 Personalizar Diseño</button>
+        
+        <div class="customization-panel" id="customizationPanel" style="display: none;">
+            <h3>Personalizar Apariencia</h3>
+            <div class="customization-grid">
+                <div class="customization-group">
+                    <label>Color Principal</label>
+                    <input type="color" id="primaryColor" value="#3498db">
+                </div>
+                <div class="customization-group">
+                    <label>Color Secundario</label>
+                    <input type="color" id="secondaryColor" value="#2c3e50">
+                </div>
+                <div class="customization-group">
+                    <label>Color de Acento</label>
+                    <input type="color" id="accentColor" value="#e74c3c">
+                </div>
+                <div class="customization-group">
+                    <label>Fondo de Página</label>
+                    <input type="color" id="backgroundColor" value="#ecf0f1">
+                </div>
+                <div class="customization-group">
+                    <label>Fondo de Formulario</label>
+                    <input type="color" id="formBgColor" value="#ffffff">
+                </div>
+                <div class="customization-group">
+                    <label>Color de Texto</label>
+                    <input type="color" id="textColor" value="#2c3e50">
+                </div>
+                <div class="customization-group">
+                    <label>Fuente</label>
+                    <select id="fontFamily">
+                        <option value="'Roboto', sans-serif">Roboto</option>
+                        <option value="'Montserrat', sans-serif">Montserrat</option>
+                        <option value="'Open Sans', sans-serif">Open Sans</option>
+                        <option value="'Poppins', sans-serif">Poppins</option>
+                        <option value="Arial, sans-serif">Arial</option>
+                        <option value="'Times New Roman', serif">Times New Roman</option>
+                    </select>
+                </div>
+                <div class="customization-group">
+                    <label>Radio de Bordes</label>
+                    <select id="borderRadius">
+                        <option value="4px">Pequeño</option>
+                        <option value="8px" selected>Mediano</option>
+                        <option value="12px">Grande</option>
+                        <option value="20px">Muy Grande</option>
+                    </select>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetCustomization()">🔄 Restablecer Valores</button>
+        </div>
+        
+        <div class="header">
+            <h1>ASEPRIGA</h1>
+            <p>Asociación Seguridad Privada Puerto Gaitán Meta</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2 class="section-title">Datos de Facturación</h2>
+                
+                <div class="info-text">
+                    NIT: 901493461-5 | Categoría: ESAL
+                </div>
+                
+                <form id="invoiceForm">
+                    <div class="form-group">
+                        <label for="cedula">Cédula</label>
+                        <input type="text" id="cedula" placeholder="Número de cédula" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nombres">Nombres Completos</label>
+                        <input type="text" id="nombres" placeholder="Nombres completos" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="perfil">Perfil</label>
+                        <select id="perfil" required>
+                            <option value="">Seleccione perfil</option>
+                            <option value="Vigilante">Vigilante</option>
+                            <option value="Supervisor">Supervisor</option>
+                            <option value="Operador de medios">Operador de medios</option>
+                            <option value="Operador de dron">Operador de dron</option>
+                            <option value="Escolta">Escolta</option>
+                            <option value="Guarda canino">Guarda canino</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="concepto">Concepto</label>
+                        <select id="concepto" required>
+                            <option value="">Seleccione concepto</option>
+                            <option value="Cuota Mensual">Cuota Mensual</option>
+                            <option value="Donación">Donación</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Período</label>
+                        <div class="period-selection">
+                            <select id="mes" required>
+                                <option value="">Mes</option>
+                                <option value="Enero">Enero</option>
+                                <option value="Febrero">Febrero</option>
+                                <option value="Marzo">Marzo</option>
+                                <option value="Abril">Abril</option>
+                                <option value="Mayo">Mayo</option>
+                                <option value="Junio">Junio</option>
+                                <option value="Julio">Julio</option>
+                                <option value="Agosto">Agosto</option>
+                                <option value="Septiembre">Septiembre</option>
+                                <option value="Octubre">Octubre</option>
+                                <option value="Noviembre">Noviembre</option>
+                                <option value="Diciembre">Diciembre</option>
+                            </select>
+                            <select id="anio" required>
+                                <option value="">Año</option>
+                                <option value="2023">2023</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="valor">Valor ($)</label>
+                        <input type="number" id="valor" placeholder="Valor en pesos" min="0" required>
+                    </div>
+                    
+                    <div class="buttons">
+                        <button type="button" id="previewBtn" class="btn btn-primary">Vista Previa</button>
+                        <button type="button" id="downloadReceiptBtn" class="btn btn-success">Descargar Recibo</button>
+                    </div>
+                </form>
+                
+                <div class="mobile-buttons">
+                    <button type="button" id="previewBtnMobile" class="btn btn-primary mobile-btn">Vista Previa</button>
+                    <button type="button" id="downloadReceiptBtnMobile" class="btn btn-success mobile-btn">Descargar Recibo</button>
+                </div>
+                
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+            
+            <div class="preview-section">
+                <h2 class="section-title">Vista Previa</h2>
+                
+                <div id="invoicePreview" class="invoice-preview">
+                    <div class="invoice-header">
+                        <div class="invoice-title">ASEPRIGA</div>
+                        <div class="invoice-subtitle">Asociación Seguridad Privada</div>
+                        <div class="invoice-subtitle">Puerto Gaitán - Meta</div>
+                        <div class="invoice-subtitle">NIT: 901493461-5</div>
+                        <div class="invoice-subtitle" id="previewCurrentDate">[Fecha actual]</div>
+                    </div>
+                    
+                    <div class="separator"></div>
+                    
+                    <div class="invoice-content">
+                        <div class="receipt-item">
+                            <span class="receipt-label">Recibimos de:</span>
+                        </div>
+                        <div id="previewClient">[Nombre del cliente]</div>
+                        
+                        <div class="receipt-item">
+                            <span class="receipt-label">Cédula:</span>
+                            <span id="previewCedula">[Cédula]</span>
+                        </div>
+                        
+                        <div class="receipt-item">
+                            <span class="receipt-label">Perfil:</span>
+                            <span id="previewPerfil">[Perfil]</span>
+                        </div>
+                        
+                        <div class="receipt-item">
+                            <span class="receipt-label">Concepto:</span>
+                            <span id="previewConcepto">[Concepto]</span>
+                        </div>
+                        
+                        <div class="receipt-item">
+                            <span class="receipt-label">Período:</span>
+                            <span id="previewPeriodo">[Período]</span>
+                        </div>
+                    </div>
+                    
+                    <div class="separator"></div>
+                    
+                    <div class="invoice-total">
+                        <div>VALOR CANCELADO:</div>
+                        <div>$<span id="previewValue">0</span></div>
+                    </div>
+                    
+                    <div class="separator"></div>
+                    
+                    <div class="invoice-signature">
+                        <div>Recibido por:</div>
+                        <div><strong>Wilmer Mendoza</strong></div>
+                        <div>Tesorero ASEPRIGA</div>
+                    </div>
+                    
+                    <div class="invoice-footer">
+                        <div>¡Gracias por su pago!</div>
+                        <div>ASEPRIGA - Puerto Gaitán - Meta</div>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button type="button" id="closePreviewBtn" class="btn btn-primary">Cerrar Vista</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para alternar el panel de personalización
+        function toggleCustomization() {
+            const panel = document.getElementById('customizationPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Función para restablecer la personalización
+        function resetCustomization() {
+            document.documentElement.style.setProperty('--primary-color', '#3498db');
+            document.documentElement.style.setProperty('--secondary-color', '#2c3e50');
+            document.documentElement.style.setProperty('--accent-color', '#e74c3c');
+            document.documentElement.style.setProperty('--background-color', '#ecf0f1');
+            document.documentElement.style.setProperty('--form-bg', '#ffffff');
+            document.documentElement.style.setProperty('--text-color', '#2c3e50');
+            document.documentElement.style.setProperty('--font-family', "'Roboto', sans-serif");
+            document.documentElement.style.setProperty('--border-radius', '8px');
+            
+            // Restablecer valores de los inputs
+            document.getElementById('primaryColor').value = '#3498db';
+            document.getElementById('secondaryColor').value = '#2c3e50';
+            document.getElementById('accentColor').value = '#e74c3c';
+            document.getElementById('backgroundColor').value = '#ecf0f1';
+            document.getElementById('formBgColor').value = '#ffffff';
+            document.getElementById('textColor').value = '#2c3e50';
+            document.getElementById('fontFamily').value = "'Roboto', sans-serif";
+            document.getElementById('borderRadius').value = '8px';
+        }
+
+        // Event listeners para personalización en tiempo real
+        document.getElementById('primaryColor').addEventListener('input', function(e) {
+            document.documentElement.style.setProperty('--primary-color', e.target.value);
+        });
+
+        document.getElementById('secondaryColor').addEventListener('input', function(e) {
+            document.documentElement.style.setProperty('--secondary-color', e.target.value);
+        });
+
+        document.getElementById('accentColor').addEventListener('input', function(e) {
+            document.documentElement.style.setProperty('--accent-color', e.target.value);
+        });
+
+        document.getElementById('backgroundColor').addEventListener('input', function(e) {
+            document.documentElement.style.setProperty('--background-color', e.target.value);
+        });
+
+        document.getElementById('formBgColor').addEventListener('input', function(e) {
+            document.documentElement.style.setProperty('--form-bg', e.target.value);
+        });
+
+        document.getElementById('textColor').addEventListener('input', function(e) {
+            document.documentElement.style.setProperty('--text-color', e.target.value);
+        });
+
+        document.getElementById('fontFamily').addEventListener('change', function(e) {
+            document.documentElement.style.setProperty('--font-family', e.target.value);
+        });
+
+        document.getElementById('borderRadius').addEventListener('change', function(e) {
+            document.documentElement.style.setProperty('--border-radius', e.target.value);
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const previewBtn = document.getElementById('previewBtn');
+            const previewBtnMobile = document.getElementById('previewBtnMobile');
+            const downloadReceiptBtn = document.getElementById('downloadReceiptBtn');
+            const downloadReceiptBtnMobile = document.getElementById('downloadReceiptBtnMobile');
+            const closePreviewBtn = document.getElementById('closePreviewBtn');
+            const invoicePreview = document.getElementById('invoicePreview');
+            const statusMessage = document.getElementById('statusMessage');
+            
+            // Elementos de vista previa
+            const previewCurrentDate = document.getElementById('previewCurrentDate');
+            const previewClient = document.getElementById('previewClient');
+            const previewCedula = document.getElementById('previewCedula');
+            const previewPerfil = document.getElementById('previewPerfil');
+            const previewConcepto = document.getElementById('previewConcepto');
+            const previewPeriodo = document.getElementById('previewPeriodo');
+            const previewValue = document.getElementById('previewValue');
+            
+            // Establecer fecha actual
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('es-CO', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            previewCurrentDate.textContent = formattedDate;
+            
+            // Función para mostrar mensaje de estado
+            function showStatus(message, isSuccess) {
+                statusMessage.textContent = message;
+                statusMessage.className = 'status-message ' + (isSuccess ? 'status-success' : 'status-error');
+                statusMessage.style.display = 'block';
+                
+                setTimeout(() => {
+                    statusMessage.style.display = 'none';
+                }, 4000);
+            }
+            
+            // Función para actualizar vista previa
+            function updatePreview() {
+                const cedula = document.getElementById('cedula').value;
+                const nombres = document.getElementById('nombres').value;
+                const perfil = document.getElementById('perfil').value;
+                const concepto = document.getElementById('concepto').value;
+                const mes = document.getElementById('mes').value;
+                const anio = document.getElementById('anio').value;
+                const valor = document.getElementById('valor').value;
+                
+                previewClient.textContent = nombres || '[Nombre del cliente]';
+                previewCedula.textContent = cedula || '[Cédula]';
+                previewPerfil.textContent = perfil || '[Perfil]';
+                previewConcepto.textContent = concepto || '[Concepto]';
+                previewPeriodo.textContent = (mes && anio) ? `${mes} ${anio}` : '[Período]';
+                previewValue.textContent = valor ? parseInt(valor).toLocaleString('es-CO') : '0';
+            }
+            
+            // Event listeners para actualizar vista previa en tiempo real
+            document.getElementById('cedula').addEventListener('input', updatePreview);
+            document.getElementById('nombres').addEventListener('input', updatePreview);
+            document.getElementById('perfil').addEventListener('change', updatePreview);
+            document.getElementById('concepto').addEventListener('change', updatePreview);
+            document.getElementById('mes').addEventListener('change', updatePreview);
+            document.getElementById('anio').addEventListener('change', updatePreview);
+            document.getElementById('valor').addEventListener('input', updatePreview);
+            
+            // Función para mostrar vista previa
+            function showPreview() {
+                const cedula = document.getElementById('cedula').value;
+                const nombres = document.getElementById('nombres').value;
+                const concepto = document.getElementById('concepto').value;
+                const mes = document.getElementById('mes').value;
+                const anio = document.getElementById('anio').value;
+                const valor = document.getElementById('valor').value;
+                
+                if (!cedula || !nombres || !concepto || !mes || !anio || !valor) {
+                    showStatus('Complete todos los campos del formulario.', false);
+                    return;
+                }
+                
+                updatePreview();
+                invoicePreview.style.display = 'block';
+                showStatus('Vista previa generada correctamente.', true);
+            }
+            
+            // Función para descargar recibo (JPG)
+            function downloadReceipt() {
+                const cedula = document.getElementById('cedula').value;
+                const nombres = document.getElementById('nombres').value;
+                const concepto = document.getElementById('concepto').value;
+                const mes = document.getElementById('mes').value;
+                const anio = document.getElementById('anio').value;
+                const valor = document.getElementById('valor').value;
+                
+                if (!cedula || !nombres || !concepto || !mes || !anio || !valor) {
+                    showStatus('Complete todos los campos antes de descargar.', false);
+                    return;
+                }
+                
+                updatePreview();
+                
+                // Crear copia para la imagen
+                const element = document.getElementById('invoicePreview');
+                const elementCopy = element.cloneNode(true);
+                elementCopy.className = 'img-receipt';
+                elementCopy.style.width = '180px';
+                elementCopy.style.padding = '10px';
+                elementCopy.style.fontFamily = 'Roboto, sans-serif';
+                elementCopy.style.fontSize = '9px';
+                elementCopy.style.lineHeight = '1.2';
+                elementCopy.style.visibility = 'visible';
+                elementCopy.style.opacity = '1';
+                elementCopy.style.position = 'fixed';
+                elementCopy.style.left = '0';
+                elementCopy.style.top = '0';
+                elementCopy.style.zIndex = '9999';
+                document.body.appendChild(elementCopy);
+                
+                html2canvas(elementCopy, {
+                    scale: 3,
+                    width: 180,
+                    height: elementCopy.scrollHeight + 20,
+                    useCORS: true,
+                    logging: false
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `recibo_asepriga_${cedula}.jpg`;
+                    link.href = canvas.toDataURL('image/jpeg', 1.0);
+                    link.click();
+                    document.body.removeChild(elementCopy);
+                    showStatus('Recibo descargado correctamente.', true);
+                }).catch(error => {
+                    document.body.removeChild(elementCopy);
+                    console.error('Error al generar recibo:', error);
+                    showStatus('Error al generar recibo. Intente nuevamente.', false);
+                });
+            }
+            
+            // Asignar eventos a los botones
+            previewBtn.addEventListener('click', showPreview);
+            previewBtnMobile.addEventListener('click', showPreview);
+            downloadReceiptBtn.addEventListener('click', downloadReceipt);
+            downloadReceiptBtnMobile.addEventListener('click', downloadReceipt);
+            closePreviewBtn.addEventListener('click', () => {
+                invoicePreview.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
